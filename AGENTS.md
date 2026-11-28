@@ -6,10 +6,10 @@ with [`tex_to_html/`](tex_to_html/AGENTS.md).
 
 ## Core Principles
 
-1.  **Keep it simple and readable**: The footer invites readers to reuse the
-    site's source code. Keep HTML, CSS, and minimal vanilla JS clean and
-    human-readable — no build bundlers, CSS frameworks, or giant inlined base64
-    blobs in `stylesheet.css`.
+1.  **Keep it simple and readable**: Plain HTML and CSS, no JavaScript on the
+    homepage, no build bundlers, CSS frameworks, or giant inlined base64 blobs
+    in `stylesheet.css`. The site is based on Jon Barron's template; keep the
+    footer credit.
 2.  **Single source of truth (`stylesheet.css`)**: `stylesheet.css` defines all
     `@font-face` rules (`Lato` + `Source Code Pro`, `font-display: block`),
     shared CSS custom properties (`:root` colors & font stacks), and antialiased
@@ -30,14 +30,44 @@ with [`tex_to_html/`](tex_to_html/AGENTS.md).
     buttons, and code/algorithm comments.
 *   `#1772d0` (`--accent`) / `#f09228` (`--accent-hover`): **Clickable links and
     active navigation only** (never in code syntax highlighting or non-link UI).
-*   `#ffffd0` (`--highlight-bg`): Highlighted homepage paper rows and `:target`
-    jump highlights in papers.
+*   `#ffffd0` (`--highlight-bg`): Optional highlighted homepage paper rows
+    (`<article class="paper highlighted">`) and `:target` jump highlights in
+    papers.
+
+## Homepage Structure & Conventions
+
+The homepage has a round profile photo (`images/profile.jpg`, square,
+`810×810`) beside the bio, but **no paper thumbnails**: publications are
+text-only.
+
+*   **Order**: name, bio, and `/`-separated links (photo to the right; above
+    on mobile) → Publications → Education → Teaching → footer.
+*   **Spacing**: each `<section class="section-header">` has a large top gap
+    (`40px`) and a small bottom gap (`12px`); section content (`.paper-info`,
+    `.cv-list`) is indented `16px` to line up with the heading.
+*   **Publication entries** (`<article class="paper">` in
+    `<section class="papers">`, newest first):
+    *   **Title**: `<span class="papertitle">` — plain black, never a link.
+    *   **Authors**: the site owner in `<strong>`; co-authors linked to their
+        homepage (or lab people page) when known, otherwise
+        `<span class="author">Name</span>`. Equal contribution as `*`
+        *outside* the link/strong (`<a …>Name</a>*`). Never insert `<br>`.
+    *   **Venue**: `<div class="paper-venue">` as `Venue Year` (bold via CSS),
+        e.g. `ICML 2026`, `NeurIPS 2024 (Spotlight)`, `arXiv 2026`. No extra
+        colors.
+    *   **Links**: `<div class="paper-links">` with lowercase labels
+        separated by ` | `, in the order `project page | paper | arXiv | code`
+        (`paper` = publisher/DOI link, used only when there is no arXiv
+        version). Omit the row if there are no links.
+*   **Education / Teaching** (`.cv-list` > `.cv-item`): bold head line,
+    plain detail lines; years only (`2016 – 2022`, `2022 – Present`). Teaching
+    groups courses under one role + institution line, with `.cv-sub` rows like
+    `Course (Fall 2024)`; repeated terms of a course share one row.
 
 ## Typography Policy
 
-*   **Homepage (`index.html`)**: `32px` title (`h1`), `22px` section headings
-    (`h2`), **`14px` body** with Lato's default `normal` (`~1.20`) line-height
-    (preserving the signature compact density beside `160×160` thumbnails), and
+*   **Homepage (`index.html`)**: `32px` name (`h1`), `26px` section headings
+    (`h2`), `17px` paper titles, **`15px` body**, `14px` section notes, and
     `13px` footer.
 *   **Paper pages (`tex_to_html/paper.css`)**:
     *   `32px` title (`h1`), `22px` sections (`h2`), `18px` abstract title &

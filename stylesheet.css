@@ -19,12 +19,12 @@
      --accent        #1772d0  Clickable links & active navigation ONLY. Never
                               use for non-clickable elements or code keywords.
      --accent-hover  #f09228  Hover/focus state for links & interactive chrome.
-     --highlight-bg  #ffffd0  Highlighted paper rows & :target jump highlights.
-     (Homepage-only accents: award badges #d40000 / #c64848, Miscellanea boxes.)
+     --highlight-bg  #ffffd0  Highlighted paper rows (optional) & :target jump
+                              highlights in papers.
 
    Typography:
-     Homepage (index.html): 32px title, 22px h2, 14px body (normal ~1.2 leading),
-                            13px footer.
+     Homepage (index.html): 32px name, 26px section h2, 17px paper titles,
+                            15px body, 13px footer. Profile photo, no paper thumbnails.
      Papers (paper.css):    32px title, 22px h2, 18px h3/abstract, 15px regular
                             text (prose, authors, emails, affiliations, venue,
                             top nav, TOC, eq numbers; 14px on mobile <= 640px),
@@ -164,7 +164,7 @@ body {
   background: var(--bg);
   color: var(--text);
   font-family: var(--font-sans);
-  font-size: 14px;
+  font-size: 15px;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
@@ -186,6 +186,7 @@ h2 {
   font-size: 22px;
 }
 
+/* Page & bio ------------------------------------------------------------- */
 .page {
   width: 100%;
   max-width: 816px;
@@ -229,56 +230,48 @@ h2 {
   color: var(--text-muted);
 }
 
+/* Sections: a large top gap separates sections; content is indented 16px to
+   line up with the section heading. */
 .section-header {
-  padding: 16px;
+  padding: 40px 16px 12px;
 }
 
+.section-header h2 {
+  font-size: 26px;
+}
+
+.section-note {
+  font-size: 14px;
+}
+
+/* Publications ------------------------------------------------------------ */
+.papers {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.paper-info {
+  padding: 0 16px;
+}
+
+/* Optional: <article class="paper highlighted"> and <span class="highlight">. */
 .highlight {
   background-color: var(--highlight-bg);
 }
 
-.papers {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  margin-top: 10px;
-}
-
-.paper,
-.misc-row {
-  display: grid;
-  grid-template-columns: 192px minmax(0, 1fr);
-  align-items: center;
-}
-
 .paper.highlighted {
   background-color: var(--highlight-bg);
-}
-
-.paper-media,
-.misc-badge {
-  padding: 16px;
-}
-
-.misc-badge {
-  text-align: center;
-}
-
-.paper-info,
-.misc-links {
-  padding: 8px;
+  padding: 8px 0;
 }
 
 .papertitle {
-  font-size: inherit;
-  font-weight: 700;
-}
-
-.paper-links {
-  color: var(--text-muted);
+  font-size: 17px;
+  font-weight: 400;
 }
 
 .paper-authors {
+  margin-top: 4px;
   text-wrap: balance;
 }
 
@@ -288,70 +281,28 @@ h2 {
   white-space: nowrap;
 }
 
-.award {
-  color: #d40000;
+.paper-venue {
+  font-weight: 700;
 }
 
-.award-highlight {
-  color: #c64848;
+.paper-links {
+  color: var(--text-muted);
 }
 
-.paper-desc {
-  margin: 14px 0 0;
+/* Education / Teaching ---------------------------------------------------- */
+.cv-list {
+  padding: 0 16px;
 }
 
-.one {
-  width: 160px;
-  height: 160px;
-  position: relative;
+.cv-item + .cv-item {
+  margin-top: 10px;
 }
 
-.one-short,
-.one-short .two {
-  height: 120px;
+.cv-sub {
+  padding-left: 16px;
 }
 
-.two {
-  width: 160px;
-  height: 160px;
-  position: absolute;
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity 0.2s ease-in-out;
-}
-
-.one img,
-.paper-media > img {
-  width: 100%;
-  height: auto;
-  display: block;
-}
-
-.one video {
-  width: 100%;
-  height: 100%;
-  display: block;
-}
-
-@media (hover: hover) {
-  .paper:hover > .paper-media > .one > .two {
-    opacity: 1;
-    pointer-events: auto;
-  }
-}
-
-.paper.hover-active > .paper-media > .one > .two {
-  opacity: 1;
-  pointer-events: auto;
-}
-
-.colored-box {
-  color: var(--text);
-  padding: 20px;
-  display: inline-block;
-  border-radius: 10px;
-}
-
+/* Footer ------------------------------------------------------------------ */
 .site-footer {
   text-align: right;
   font-size: 13px;
@@ -389,73 +340,7 @@ h2 {
     font-size: 28px;
   }
 
-  .paper,
-  .misc-row {
-    grid-template-columns: 124px minmax(0, 1fr);
-  }
-
-  .paper-media,
-  .misc-badge {
-    padding: 12px 8px 12px 12px;
-  }
-
-  .paper-info,
-  .misc-links {
-    padding: 10px 12px 10px 6px;
-  }
-
-  .one,
-  .two {
-    width: 104px;
-    height: 104px;
-  }
-
-  .one-short,
-  .one-short .two {
-    height: 78px;
-  }
-
-  .colored-box {
-    padding: 12px 8px;
-    width: 104px;
-  }
-
-  .colored-box h2 {
-    font-size: 15px;
-  }
-
   .site-footer {
     padding: 0 16px;
   }
-}
-
-/* Text-only layout (no profile photo, no paper thumbnails). */
-.bio-text:only-child {
-  width: 100%;
-}
-
-.papers.text-only {
-  gap: 4px;
-}
-
-.papers.text-only .paper {
-  display: block;
-  padding: 8px 16px;
-}
-
-.papers.text-only .papertitle {
-  font-size: 17px;
-  font-weight: 400;
-}
-
-.papers.text-only .paper-authors {
-  margin-top: 4px;
-}
-
-.papers.text-only .paper-venue {
-  font-weight: 700;
-}
-
-.section-note {
-  font-size: 14px;
 }

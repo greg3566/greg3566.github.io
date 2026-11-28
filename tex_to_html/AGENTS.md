@@ -66,11 +66,10 @@ paper's `.tex` source using `tex_to_html.py`.
     `[height=520px,replace]` inside a `figure` environment to replace static PDF
     subfigures with an interactive `<iframe>` in HTML while keeping the PDF
     unchanged).
-*   **Adding a paper to the homepage (`index.html`)**: Prepend
-    an `<article class="paper">` (or `<article class="paper highlighted">`) in
-    `<section class="papers">` with `width="160"` media, `<span class="author">`
-    around any unlinked co-author names (never insert `<br>` in
-    `.paper-authors`), and UTF-8 accents.
+*   **Adding a paper to the homepage (`index.html`)**: Prepend a text-only
+    `<article class="paper">` in `<section class="papers">` following the
+    publication-entry conventions in [`../AGENTS.md`](../AGENTS.md), and link
+    the generated paper page from its `paper-links` row.
 
 ## Site-Wide Design & Typography Conventions
 

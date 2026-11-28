@@ -30,6 +30,8 @@ with [`tex_to_html/`](tex_to_html/AGENTS.md).
     buttons, and code/algorithm comments.
 *   `#1772d0` (`--accent`) / `#f09228` (`--accent-hover`): **Clickable links and
     active navigation only** (never in code syntax highlighting or non-link UI).
+    Exception: homepage co-author links are `--text` and turn
+    `--accent-hover` only on hover/focus, so linked and unlinked names match.
 *   `#ffffd0` (`--highlight-bg`): Optional highlighted homepage paper rows
     (`<article class="paper highlighted">`) and `:target` jump highlights in
     papers.
@@ -49,8 +51,9 @@ text-only.
     `<section class="papers">`, newest first):
     *   **Title**: `<span class="papertitle">` — plain black, never a link.
     *   **Authors**: the site owner in `<strong>`; co-authors linked to their
-        homepage (or lab people page) when known, otherwise
-        `<span class="author">Name</span>`. Equal contribution as `*`
+        own homepage when known, otherwise `<span class="author">Name</span>`.
+        Link a lab people page only for the advisor or when the lab's own
+        project pages link that person to it. Equal contribution as `*`
         *outside* the link/strong (`<a …>Name</a>*`). Never insert `<br>`.
     *   **Venue**: `<div class="paper-venue">` as `Venue Year` (bold via CSS),
         e.g. `ICML 2026`, `NeurIPS 2024 (Spotlight)`, `arXiv 2026`. No extra

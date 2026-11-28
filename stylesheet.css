@@ -18,6 +18,7 @@
                               content or paper metadata.
      --accent        #1772d0  Clickable links & active navigation ONLY. Never
                               use for non-clickable elements or code keywords.
+                              Homepage co-author links are --text until hover.
      --accent-hover  #f09228  Hover/focus state for links & interactive chrome.
      --highlight-bg  #ffffd0  Highlighted paper rows (optional) & :target jump
                               highlights in papers.
@@ -279,6 +280,16 @@ h2 {
 .paper-authors strong,
 .paper-authors .author {
   white-space: nowrap;
+}
+
+/* Co-author links stay black (like unlinked names) until hovered. */
+.paper-authors a {
+  color: var(--text);
+}
+
+.paper-authors a:focus,
+.paper-authors a:hover {
+  color: var(--accent-hover);
 }
 
 .paper-venue {
